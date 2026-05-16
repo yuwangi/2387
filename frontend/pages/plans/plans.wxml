@@ -1,0 +1,148 @@
+<!--pages/plans/plans.wxml - 移除进度显示，添加新建计划功能-->
+<view class="container">
+  <view class="title-section">
+    <text class="page-title">我的攒钱目标</text>
+  </view>
+
+  <view class="plans-list">
+    <block wx:if="{{plans.length > 0}}">
+      <view class="plan-card card" wx:for="{{plans}}" wx:key="id">
+        <view class="plan-header">
+          <text class="plan-title">{{item.title}}</text>
+          <view style="display:flex; align-items:center; gap:16rpx;">
+            <view class="plan-badge" wx:if="{{item.is_completed}}" style="background:#d1fae5; color:#059669;">
+              <text>🎉 已完成</text>
+            </view>
+            <view class="plan-badge" wx:else>
+              <text>进行中</text>
+            </view>
+            <view class="delete-plan-btn" catchtap="showDeletePlanModal" data-id="{{item.id}}">
+              <view class="delete-icon-svg"></view>
+            </view>
+          </view>
+        </view>
+        
+        <view class="plan-amount">
+          <view>
+            <text class="amount-label">进度: </text>
+            <text class="amount-value" style="font-size:32rpx; color:#1e293b;">¥ {{item.current_amount}} </text>
+            <text class="amount-label">/ ¥ {{item.target_amount}}</text>
+          </view>
+          <view class="deposit-btn" catchtap="showDepositModal" data-id="{{item.id}}" wx:if="{{!item.is_completed}}">
+            <text>存入</text>
+          </view>
+        </view>
+
+        <!-- 进度条 -->
+        <view class="progress-bar-bg" style="height:12rpx; background:#e2e8f0; border-radius:6rpx; margin-top:24rpx; overflow:hidden;">
+          <view class="progress-bar-fill" style="height:100%; width:{{item.current_amount >= item.target_amount ? 100 : (item.current_amount / item.target_amount * 100)}}%; background:linear-gradient(90deg, #6366f1, #8b5cf6); border-radius:6rpx; transition: width 0.3s ease;"></view>
+        </view>
+      </view>
+    </block>
+    
+    <view wx:else class="empty-state">
+      <text class="empty-text">暂无攒钱计划</text>
+      <text class="empty-hint">点击下方按钮创建你的第一个计划</text>
+    </view>
+  </view>
+
+  <!-- 新增计划按钮 -->
+  <view class="add-plan-btn card" bindtap="showAddModal">
+    <text class="add-icon">+</text>
+    <text class="add-text">新增计划</text>
+  </view>
+
+  <!-- 新建计划弹窗 -->
+  <view class="modal-mask" wx:if="{{addModalVisible}}" catchtap="hideAddModal">
+    <view class="modal-dialog form-modal" catchtap="preventBubbling">
+      <view class="modal-header">
+        <text class="modal-title">新建攒钱计划</text>
+      </view>
+      
+      <view class="modal-body">
+        <!-- 计划名称 -->
+        <view class="form-group">
+          <text class="form-label">计划名称</text>
+          <input 
+            class="form-input {{errors.title ? 'input-error' : ''}}" 
+            placeholder="如：买手机、去旅游..."
+            value="{{formData.title}}"
+            bindinput="onTitleInput"
+          />
+          <text class="error-text" wx:if="{{errors.title}}">{{errors.title}}</text>
+        </view>
+
+        <!-- 目标金额 -->
+        <view class="form-group">
+          <text class="form-label">目标金额</text>
+          <view class="amount-input-wrapper">
+            <text class="currency-symbol">¥</text>
+            <input 
+              class="form-input amount-input {{errors.target_amount ? 'input-error' : ''}}"
+              type="digit"
+              placeholder="0.00"
+              value="{{formData.target_amount}}"
+              bindinput="onAmountInput"
+            />
+          </view>
+          <text class="error-text" wx:if="{{errors.target_amount}}">{{errors.target_amount}}</text>
+        </view>
+
+        <!-- 目标日期 -->
+        <view class="form-group">
+          <text class="form-label">目标日期</text>
+          <picker 
+            mode="date"
+            value="{{formData.deadline}}"
+            bindchange="onDateChange"
+          >
+            <view class="picker-input {{errors.deadline ? 'input-error' : ''}}">
+              {{formData.deadline || '请选择日期'}}
+            </view>
+          </picker>
+          <text class="error-text" wx:if="{{errors.deadline}}">{{errors.deadline}}</text>
+        </view>
+      </view>
+
+      <view class="modal-footer">
+        <view class="modal-btn modal-btn-cancel" catchtap="hideAddModal">
+          <text>取消</text>
+        </view>
+        <view class="modal-btn modal-btn-confirm" catchtap="onSubmit">
+          <text>创建</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 存入弹窗 -->
+  <view class="modal-mask" wx:if="{{depositModalVisible}}" catchtap="hideDepositModal">
+    <view class="modal-dialog form-modal" catchtap="preventBubbling">
+      <view class="modal-header">
+        <text class="modal-title">存入一笔钱</text>
+      </view>
+      
+      <view class="modal-body">
+        <view class="form-group">
+          <text class="form-label">存入金额</text>
+          <view class="amount-input-wrapper">
+            <text class="currency-symbol">¥</text>
+            <input 
+              class="form-input amount-input {{depositError ? 'input-error' : ''}}"
+              type="digit"
+              placeholder="0.00"
+              value="{{depositAmount}}"
+              bindinput="onDepositInput"
+            />
+          </view>
+          <text class="error-text" wx:if="{{depositError}}">{{depositError}}</text>
+        </view>
+      </view>
+
+      <view class="modal-footer">
+        <view class="modal-btn modal-btn-cancel" catchtap="hideDepositModal">取消</view>
+        <view class="modal-btn modal-btn-confirm" catchtap="confirmDeposit">确认存入</view>
+      </view>
+    </view>
+  </view>
+</view>

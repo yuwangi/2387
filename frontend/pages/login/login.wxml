@@ -1,0 +1,54 @@
+<!--pages/login/login.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="logo-circle">
+      <text class="logo-icon">💰</text>
+    </view>
+    <text class="app-title">攒钱小本本</text>
+    <text class="app-subtitle">记录生活，规划未来</text>
+  </view>
+
+  <view class="form-card glass-card">
+    <!-- 切换登录/注册 -->
+    <view class="tab-header">
+      <view class="tab-item {{isLogin ? 'active' : ''}}" bindtap="switchTab" data-islogin="true">
+        <text>登录</text>
+      </view>
+      <view class="tab-item {{!isLogin ? 'active' : ''}}" bindtap="switchTab" data-islogin="false">
+        <text>注册</text>
+      </view>
+    </view>
+
+    <!-- 表单区 -->
+    <view class="form-body">
+      <view class="form-group">
+        <text class="form-label">用户名</text>
+        <input 
+          class="form-input" 
+          placeholder="请输入用户名" 
+          value="{{username}}"
+          bindinput="onUsernameInput"
+        />
+      </view>
+      
+      <view class="form-group">
+        <text class="form-label">密码</text>
+        <input 
+          class="form-input" 
+          password
+          placeholder="请输入密码" 
+          value="{{password}}"
+          bindinput="onPasswordInput"
+        />
+      </view>
+      
+      <text class="error-msg" wx:if="{{errorMsg}}">{{errorMsg}}</text>
+
+      <view class="btn-group">
+        <button class="submit-btn" bindtap="onSubmit" disabled="{{loading}}">
+          <text>{{loading ? '请稍候...' : (isLogin ? '登录' : '注册')}}</text>
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

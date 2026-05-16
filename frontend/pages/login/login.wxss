@@ -1,0 +1,149 @@
+/* pages/login/login.wxss */
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  height: 100vh;
+  padding: 100rpx 48rpx 48rpx;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e2e8f0 100%);
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 80rpx;
+}
+
+.logo-circle {
+  width: 160rpx;
+  height: 160rpx;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 32rpx;
+  box-shadow: 0 16rpx 32rpx rgba(99, 102, 241, 0.3);
+}
+
+.logo-icon {
+  font-size: 80rpx;
+}
+
+.app-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #1e293b;
+  margin-bottom: 16rpx;
+}
+
+.app-subtitle {
+  font-size: 28rpx;
+  color: #64748b;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 600rpx;
+  padding: 0;
+  overflow: hidden;
+}
+
+.tab-header {
+  display: flex;
+  border-bottom: 2rpx solid rgba(226, 232, 240, 0.5);
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 32rpx 0;
+  font-size: 32rpx;
+  color: #64748b;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.tab-item.active {
+  color: #6366f1;
+  font-weight: bold;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 30%;
+  right: 30%;
+  height: 6rpx;
+  background: #6366f1;
+  border-radius: 6rpx 6rpx 0 0;
+}
+
+.form-body {
+  padding: 48rpx 32rpx;
+}
+
+.form-group {
+  margin-bottom: 32rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #475569;
+  margin-bottom: 16rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  background: rgba(241, 245, 249, 0.8);
+  border: 4rpx solid #e2e8f0;
+  border-radius: 24rpx;
+  padding: 0 32rpx;
+  font-size: 32rpx;
+  color: #1e293b;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus {
+  border-color: #6366f1;
+  background: #ffffff;
+}
+
+.error-msg {
+  display: block;
+  color: #ef4444;
+  font-size: 24rpx;
+  margin-bottom: 24rpx;
+  text-align: center;
+}
+
+.btn-group {
+  margin-top: 48rpx;
+}
+
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #ffffff;
+  border-radius: 32rpx;
+  padding: 24rpx 0;
+  font-size: 32rpx;
+  font-weight: bold;
+  box-shadow: 0 8rpx 24rpx rgba(99, 102, 241, 0.3);
+  border: none;
+}
+
+.submit-btn[disabled] {
+  background: #cbd5e1;
+  box-shadow: none;
+  color: #ffffff;
+}

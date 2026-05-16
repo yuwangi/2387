@@ -1,0 +1,24 @@
+services:
+  db:
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: saving_notebook
+    ports:
+      - "12387:3306" # Exposing on a custom port to avoid conflict
+    volumes:
+      - db_data:/var/lib/mysql
+
+  backend:
+    build: ./backend
+    environment:
+      - DATABASE_URL=mysql+pymysql://root:root@db/saving_notebook?charset=utf8mb4
+    ports:
+      - "10387:8000"
+    depends_on:
+      - db
+
+
+volumes:
+  db_data:
