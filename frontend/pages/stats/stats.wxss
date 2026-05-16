@@ -1,0 +1,106 @@
+/* pages/stats/stats.wxss */
+.container {
+  padding: 24rpx;
+  padding-bottom: 48rpx;
+}
+
+.header {
+  margin-bottom: 32rpx;
+}
+
+.page-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #1e293b;
+}
+
+.chart-card {
+  margin-bottom: 32rpx;
+  padding: 32rpx;
+}
+
+.chart-header {
+  margin-bottom: 32rpx;
+}
+
+.chart-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1e293b;
+}
+
+.canvas-container {
+  width: 100%;
+  position: relative;
+}
+
+.legend-row {
+  display: flex;
+  justify-content: center;
+  gap: 32rpx;
+  margin-top: 24rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.legend-color {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 6rpx;
+}
+
+.category-list {
+  margin-top: 32rpx;
+  border-top: 2rpx solid #f1f5f9;
+  padding-top: 24rpx;
+}
+
+.category-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.cat-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.cat-color {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+}
+
+.cat-name {
+  font-size: 28rpx;
+  color: #475569;
+  font-weight: bold;
+}
+
+.cat-right {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.cat-amount {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #1e293b;
+}
+
+.cat-percent {
+  font-size: 24rpx;
+  color: #94a3b8;
+  width: 80rpx;
+  text-align: right;
+}

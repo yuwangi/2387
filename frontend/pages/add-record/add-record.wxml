@@ -1,0 +1,69 @@
+<!--pages/add-record/add-record.wxml-->
+<view class="container">
+  <view class="form-card card">
+    <!-- 类型选择 -->
+    <view class="type-switcher">
+      <view class="type-btn {{type === '支出' ? 'type-active type-expense-active' : ''}}" bindtap="switchType" data-type="支出">
+        <text>支出</text>
+      </view>
+      <view class="type-btn {{type === '收入' ? 'type-active type-income-active' : ''}}" bindtap="switchType" data-type="收入">
+        <text>收入</text>
+      </view>
+    </view>
+
+    <!-- 分类 -->
+    <view class="form-group">
+      <text class="form-label">分类</text>
+      <input 
+        class="form-input {{errors.category ? 'input-error' : ''}}" 
+        placeholder="如：餐饮、工资、交通..."
+        value="{{category}}"
+        bindinput="onCategoryInput"
+      />
+      <text class="error-text" wx:if="{{errors.category}}">{{errors.category}}</text>
+    </view>
+
+    <!-- 金额 -->
+    <view class="form-group">
+      <text class="form-label">金额</text>
+      <view class="amount-input-wrapper">
+        <text class="currency-symbol">¥</text>
+        <input 
+          class="form-input amount-input {{errors.amount ? 'input-error' : ''}}"
+          type="digit"
+          placeholder="0.00"
+          value="{{amount}}"
+          bindinput="onAmountInput"
+        />
+      </view>
+      <text class="error-text" wx:if="{{errors.amount}}">{{errors.amount}}</text>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-group">
+      <text class="form-label">备注</text>
+      <textarea 
+        class="form-textarea"
+        placeholder="选填，记录一个小说明..."
+        value="{{note}}"
+        bindinput="onNoteInput"
+        maxlength="100"
+      />
+    </view>
+
+    <!-- 关联计划 -->
+    <view class="form-group" wx:if="{{type === '收入' && plans.length > 0}}">
+      <text class="form-label">关联攒钱计划（可选）</text>
+      <picker range="{{plans}}" range-key="title" value="{{selectedPlanIndex}}" bindchange="onPlanChange">
+        <view class="form-input" style="line-height:88rpx;">
+          {{selectedPlanIndex >= 0 ? plans[selectedPlanIndex].title : '选择要关联的攒钱计划'}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" bindtap="onSubmit">
+      <text>保存记录</text>
+    </button>
+  </view>
+</view>

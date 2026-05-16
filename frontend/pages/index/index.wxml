@@ -1,0 +1,131 @@
+<!--pages/index/index.wxml - 包含完整记录列表-->
+<view class="container">
+  <!-- 头部 用户登出 -->
+  <view class="header-actions">
+    <view class="logout-btn" bindtap="handleLogout">
+      <text class="logout-icon">🚪</text>
+      <text>退出</text>
+    </view>
+  </view>
+
+  <!-- 余额卡片 -->
+  <view class="glass-card balance-card">
+    <view class="decoration-circle"></view>
+    <text class="balance-label">当月结余</text>
+    <text class="balance-amount">¥ {{dashboard ? dashboard.balance : '0.00'}}</text>
+    
+    <!-- 收支统计 -->
+    <view class="stats-row">
+      <view class="stat-item income-stat">
+        <view class="stat-icon">↑</view>
+        <view class="stat-content">
+          <text class="stat-label">当月收入</text>
+          <text class="stat-value">¥ {{dashboard ? dashboard.total_income : '0.00'}}</text>
+        </view>
+      </view>
+      <view class="stat-item expense-stat">
+        <view class="stat-icon">↓</view>
+        <view class="stat-content">
+          <text class="stat-label">当月支出</text>
+          <text class="stat-value">¥ {{dashboard ? dashboard.total_expense : '0.00'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 全部记录 -->
+  <view class="section-title">
+    <text class="title-text">全部记录</text>
+  </view>
+
+  <view class="records-list">
+    <block wx:if="{{records.length > 0}}">
+      <view class="record-card card" wx:for="{{records}}" wx:key="id" bindtap="editRecord" data-item="{{item}}">
+        <view class="record-main">
+          <view class="record-icon {{item.type === '收入' ? 'icon-income' : 'icon-expense'}}">
+            <text>{{item.type === '收入' ? '↑' : '↓'}}</text>
+          </view>
+          <view class="record-details">
+            <text class="record-category">{{item.category}}</text>
+            <text class="record-note">{{item.note || '无备注'}}</text>
+          </view>
+        </view>
+        <view class="record-right">
+          <view class="record-amount {{item.type === '收入' ? 'amount-income' : 'amount-expense'}}">
+            {{item.type === '收入' ? '+' : '-'}} {{item.amount}}
+          </view>
+          <view class="delete-btn" catchtap="showDeleteModal" data-id="{{item.id}}">
+            <view class="delete-icon-svg"></view>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty-state">
+      <text class="empty-text">暂无记录，快去记一笔吧~</text>
+    </view>
+  </view>
+
+  <!-- 编辑记录弹窗 - 简单抽屉页 / 或者复用 add -> 这里复用 custom UI -->
+  <view class="modal-mask" wx:if="{{editModalVisible}}" catchtap="hideEditModal">
+    <view class="modal-dialog form-modal" catchtap="preventBubbling">
+      <view class="modal-header">
+        <text class="modal-title">编辑记录</text>
+      </view>
+      
+      <view class="modal-body">
+        <view class="form-group">
+          <text class="form-label">类型</text>
+          <view class="type-switcher" style="display:flex; gap:16rpx;">
+            <view class="type-btn {{editData.type === '支出' ? 'type-active' : ''}}" catchtap="switchEditType" data-type="支出" style="flex:1;text-align:center;padding:16rpx;border-radius:16rpx;background:#f1f5f9;">支出</view>
+            <view class="type-btn {{editData.type === '收入' ? 'type-active' : ''}}" catchtap="switchEditType" data-type="收入" style="flex:1;text-align:center;padding:16rpx;border-radius:16rpx;background:#f1f5f9;">收入</view>
+          </view>
+        </view>
+        
+        <view class="form-group">
+          <text class="form-label">分类</text>
+          <input class="form-input" value="{{editData.category}}" bindinput="onEditCategory" />
+        </view>
+        
+        <view class="form-group">
+          <text class="form-label">金额</text>
+          <input class="form-input" type="digit" value="{{editData.amount}}" bindinput="onEditAmount" />
+        </view>
+        
+        <view class="form-group">
+          <text class="form-label">备注</text>
+          <input class="form-input" value="{{editData.note}}" bindinput="onEditNote" />
+        </view>
+      </view>
+
+      <view class="modal-footer">
+        <view class="modal-btn modal-btn-cancel" catchtap="hideEditModal">取消</view>
+        <view class="modal-btn modal-btn-confirm" catchtap="confirmEdit">保存修改</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 自定义删除确认弹窗 -->
+  <view class="modal-mask" wx:if="{{deleteModalVisible}}" bindtap="hideDeleteModal">
+    <view class="modal-dialog" catchtap="">
+      <view class="modal-header">
+        <view class="modal-icon-wrapper">
+          <text class="modal-icon">🗑️</text>
+        </view>
+        <text class="modal-title">确认删除</text>
+      </view>
+      <view class="modal-body">
+        <text class="modal-text">确定要删除这条记录吗？</text>
+        <text class="modal-subtext">此操作不可撤销</text>
+      </view>
+      <view class="modal-footer">
+        <view class="modal-btn modal-btn-cancel" bindtap="hideDeleteModal">再想想</view>
+        <view class="modal-btn modal-btn-confirm" bindtap="confirmDelete">确认删除</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 悬浮按钮 -->
+  <view class="fab-button" bindtap="navigateToAdd">
+    <text class="fab-icon">+</text>
+  </view>
+</view>
